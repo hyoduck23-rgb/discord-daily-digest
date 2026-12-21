@@ -6,7 +6,6 @@ Supports OpenAI-compatible LLM summarization with a built-in extractive fallback
 from __future__ import annotations
 
 import logging
-import os
 from collections import Counter
 from dataclasses import dataclass
 
