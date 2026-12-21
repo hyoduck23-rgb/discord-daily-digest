@@ -1,62 +1,91 @@
 # discord-daily-digest
 
-A lightweight, self-hosted Discord bot that collects daily community discussions across channels and posts a structured summary to your moderation channel.
+[![CI](https://github.com/hyoduck23-rgb/discord-daily-digest/actions/workflows/ci.yml/badge.svg)](https://github.com/hyoduck23-rgb/discord-daily-digest/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+A lightweight, self-hosted Discord bot that automatically collects messages from selected channels and posts a structured daily digest for community managers and moderators.
+
+## Why `discord-daily-digest`?
+
+Busy Discord servers generate hundreds of messages across help channels, bug reports, and feedback threads every day. Moderators often miss recurring issues or important user sentiment without scrolling through hours of chat logs. `discord-daily-digest` solves this by summarizing daily activity into a single, scannable digest—delivered on a schedule or on demand—without relying on closed-source SaaS bots.
 
 ## Features
 
-- **Automated Daily Schedule:** Runs every day at a configurable UTC time (`DIGEST_HOUR_UTC` / `DIGEST_MINUTE_UTC`).
+- **Scheduled Daily Digests:** Automatically summarizes the last 24 hours of activity across configured channels at your chosen UTC time.
 - **Flexible Summarization:** Supports any OpenAI-compatible LLM API (`LLM_API_KEY`) and includes a **zero-API extractive fallback** out of the box.
-- **On-Demand Triggers:** Run `/digest-now` anytime to summarize the last 1–168 hours.
-- **Status Inspection:** Use `/digest-status` to verify target channels, schedule, and summarizer mode.
+- **On-Demand Slash Commands:** Run `/digest-now` anytime to generate an instant summary (1–168 hours), or `/digest-status` to inspect your configuration.
+- **Self-Hosted & Privacy-First:** Runs entirely on your own infrastructure (`python bot.py` or Docker) with your own API key.
+- **Minimal Footprint:** Pure Python (`discord.py`, `httpx`, `python-dotenv`) with simple `.env` configuration.
 
-## Screenshots
+## Preview
 
-> _Add screenshots of your daily digest embed and `/digest-status` output here._
+> *Add 1–2 screenshots of the generated Discord embed here (e.g., `docs/digest-preview.png`).*
 
-## Requirements
+## Quick Start
 
-- Python 3.10 or higher
-- Enable **Message Content Intent** in the Discord Developer Portal (**Bot → Privileged Gateway Intents**).
-- Bot Permissions: `View Channels`, `Read Message History`, `Send Messages`, `Embed Links`.
+### 1. Clone the repository
 
-## Installation & Local Setup
+```bash
+git clone https://github.com/hyoduck23-rgb/discord-daily-digest.git
+cd discord-daily-digest
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/hyoduck23-rgb/discord-daily-digest.git
-   cd discord-daily-digest
-   ```
+### 2. Install dependencies
 
-2. **Create a virtual environment & install dependencies**
-   ```bash
-   python -m venv .venv
-   # Windows (cmd)
-   .venv\Scripts\activate.bat
-   # Windows (PowerShell)
-   .venv\Scripts\Activate.ps1
-   # macOS / Linux
-   source .venv/bin/activate
+```bash
+python -m venv .venv
+# Windows (cmd)
+.venv\Scripts\activate.bat
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
 
-   pip install -r requirements.txt
-   ```
+pip install -r requirements.txt
+```
 
-3. **Configure `.env`**
-   ```bash
-   cp .env.example .env
-   ```
-   Fill in `DISCORD_TOKEN` and `ADMIN_CHANNEL_ID` (and optionally `LLM_API_KEY` for AI-powered summaries).
+### 3. Configure environment variables
 
-4. **Run the bot**
-   ```bash
-   python bot.py
-   ```
+Copy `.env.example` to `.env` and fill in your credentials:
 
-## Docker Deployment
+```bash
+cp .env.example .env
+```
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `DISCORD_TOKEN` | Yes | Discord Bot Token from the Developer Portal |
+| `ADMIN_CHANNEL_ID` | Yes | Target channel ID where the daily digest is posted |
+| `SOURCE_CHANNEL_IDS` | No | Comma-separated channel IDs to monitor (leave empty to scan all readable text channels) |
+| `DIGEST_HOUR_UTC` | No | Scheduled UTC hour to post the digest (default: `9`) |
+| `DIGEST_MINUTE_UTC` | No | Scheduled UTC minute to post the digest (default: `0`) |
+| `GUILD_ID` | No | Guild ID for instant slash command syncing during testing |
+| `LLM_API_KEY` | No | OpenAI-compatible API key (uses extractive fallback if empty) |
+| `LLM_BASE_URL` | No | OpenAI-compatible base URL (default: `https://api.openai.com/v1`) |
+| `LLM_MODEL` | No | Model name for LLM summaries (default: `gpt-4o-mini`) |
+
+### 4. Run the bot
+
+```bash
+python bot.py
+```
+
+Or deploy with Docker:
 
 ```bash
 docker build -t discord-daily-digest .
 docker run -d --name daily-digest-bot --env-file .env --restart unless-stopped discord-daily-digest
 ```
+
+## Required Discord Bot Permissions
+
+Enable **Message Content Intent** in the Discord Developer Portal (**Bot → Privileged Gateway Intents**), and invite the bot with:
+
+- `View Channels`
+- `Read Message History`
+- `Send Messages`
+- `Embed Links`
 
 ## Commands
 
@@ -64,6 +93,23 @@ docker run -d --name daily-digest-bot --env-file .env --restart unless-stopped d
 | --- | --- | --- |
 | `/digest-now [hours]` | Administrator | Immediately generates and posts a digest for the last `hours` (default: 24) |
 | `/digest-status` | Administrator | Displays the current schedule, channels, and summarizer mode |
+
+## Roadmap
+
+- [ ] Multi-language digest output support
+- [ ] `docker-compose.yml` deployment support
+- [ ] Configurable prompt templates per channel category
+- [ ] Weekly trend & sentiment comparison report
+
+## Contributing
+
+Contributions, bug reports, and feature suggestions are welcome! Please open an issue first to discuss major changes.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feat/your-feature`)
+3. Commit your changes (`git commit -m "feat: add your feature"`)
+4. Push to the branch (`git push origin feat/your-feature`)
+5. Open a Pull Request
 
 ## License
 
