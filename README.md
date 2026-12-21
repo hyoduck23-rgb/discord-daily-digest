@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # discord-daily-digest
 
 [![CI](https://github.com/hyoduck23-rgb/discord-daily-digest/actions/workflows/ci.yml/badge.svg)](https://github.com/hyoduck23-rgb/discord-daily-digest/actions/workflows/ci.yml)
@@ -15,6 +16,7 @@ Busy Discord servers generate hundreds of messages across help channels, bug rep
 - **Scheduled Daily Digests:** Automatically summarizes the last 24 hours of activity across configured channels at your chosen UTC time.
 - **Flexible Summarization:** Supports any OpenAI-compatible LLM API (`LLM_API_KEY`) and includes a **zero-API extractive fallback** out of the box.
 - **On-Demand Slash Commands:** Run `/digest-now` anytime to generate an instant summary (1–168 hours), or `/digest-status` to inspect your configuration.
+- **Anonymous Letter / Feedback:** Built-in `cogs/anonymous.py` module lets members send anonymous DM letters with one-time replies via `/편지함설치`.
 - **Self-Hosted & Privacy-First:** Runs entirely on your own infrastructure (`python bot.py` or Docker) with your own API key.
 - **Minimal Footprint:** Pure Python (`discord.py`, `httpx`, `python-dotenv`) with simple `.env` configuration.
 
@@ -80,7 +82,7 @@ docker run -d --name daily-digest-bot --env-file .env --restart unless-stopped d
 
 ## Required Discord Bot Permissions
 
-Enable **Message Content Intent** in the Discord Developer Portal (**Bot → Privileged Gateway Intents**), and invite the bot with:
+Enable **Message Content Intent** and **Server Members Intent** in the Discord Developer Portal (**Bot → Privileged Gateway Intents**), and invite the bot with:
 
 - `View Channels`
 - `Read Message History`
@@ -93,6 +95,7 @@ Enable **Message Content Intent** in the Discord Developer Portal (**Bot → Pri
 | --- | --- | --- |
 | `/digest-now [hours]` | Administrator | Immediately generates and posts a digest for the last `hours` (default: 24) |
 | `/digest-status` | Administrator | Displays the current schedule, channels, and summarizer mode |
+| `/편지함설치 <channel>` | Administrator | Posts and pins the anonymous letter box panel in the target channel |
 
 ## Roadmap
 
@@ -114,3 +117,7 @@ Contributions, bug reports, and feature suggestions are welcome! Please open an 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+=======
+디스코드에서 같은 서버의 멤버에게 익명의 DM을 보내는 디스코드 봇
+/install 로 설치
+>>>>>>> old-bot/main
